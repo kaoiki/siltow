@@ -7,7 +7,8 @@ import SettlePane from './SettlePane.vue'
 import { useRivulet } from '../../composables/useRivulet'
 import type { TagKey } from '../../data/rivulet'
 
-const { activeArticle, addHighlight, removeHighlight, setReflection, toggleTag } = useRivulet()
+const { activeArticle, addHighlight, removeHighlight, setReflection, settle, toggleTag } =
+  useRivulet()
 
 /* ── Status line ───────────────────────────────────────────── */
 const status = computed(() => {
@@ -168,6 +169,7 @@ function onToggleTag(tag: TagKey) {
       :tags="activeArticle.tags"
       @update:reflection="setReflection"
       @toggle-tag="onToggleTag"
+      @settle="settle"
     />
   </article>
 </template>
