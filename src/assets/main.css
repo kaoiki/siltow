@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/* Self-hosted fonts (no CDN at runtime):
+   Kanit          → UI / display type
+   Source Code Pro→ mono type
+   Material Symbols → icon font */
+@import "@fontsource/kanit/400.css" layer(base);
+@import "@fontsource/kanit/500.css" layer(base);
+@import "@fontsource/kanit/600.css" layer(base);
+@import "@fontsource/kanit/700.css" layer(base);
+@import "@fontsource/source-code-pro/400.css" layer(base);
+@import "material-symbols/outlined.css" layer(base);
+
+/* ─────────────────────────────────────────────────────────────
+   Siltow design tokens — ported 1:1 from the static mockups
+   (support/index.html tailwind.config). Tailwind v4 has no JS
+   config, so every token lives here as a @theme variable.
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  /* Palette */
+  --color-ground: #0d1015;
+  --color-on-ground: #e8ecef;
+  --color-surface: #151a21;
+  --color-on-surface: #e8ecef;
+  --color-surface-elevated: #171c23;
+  --color-on-surface-elevated: #e8ecef;
+  --color-border: #242c37;
+  --color-outline-subtle: #2c3138;
+  --color-primary: #6ea89e;
+  --color-on-primary: #0d1015;
+  --color-muted: #8b95a5;
+  --color-sage-tint: #0e5048;
+  --color-on-sage-tint: #e8ecef;
+  --color-error: #ff897d;
+  --color-on-error: #410002;
+
+  /* Radius — bare `rounded` stays 6px, matching the mockups */
+  --radius: 6px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Spacing scale */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+  --spacing-section: 80px;
+
+  /* Font families */
+  --font-display: "Kanit", sans-serif;
+  --font-headline: "Kanit", sans-serif;
+  --font-title: "Kanit", sans-serif;
+  --font-body: "Kanit", sans-serif;
+  --font-label: "Kanit", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  /* Type scale: `text-<name>` + line-height / tracking / weight */
+  --text-display-lg: 44px;
+  --text-display-lg--line-height: 54px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 500;
+
+  --text-display-lg-mobile: 30px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 500;
+
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 36px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 500;
+
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 500;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 26px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-md--letter-spacing: 0px;
+  --text-mono-md--font-weight: 400;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--letter-spacing: 0px;
+  --text-mono-sm--font-weight: 400;
+
+  /* Motion — `duration-state-change`, `ease-state-change`, `delay-state-change` */
+  --transition-duration-state-change: 120ms;
+  --transition-duration-surface-enter: 200ms;
+  --transition-delay-state-change: 0ms;
+  --transition-delay-surface-enter: 0ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  body {
+    @apply bg-ground text-on-ground font-body antialiased;
+  }
+
+  /* The icon font ships a 24px default size; the mockups clip each glyph to a
+     1em box and let `text-*` utilities drive the actual size. */
+  .material-symbols-outlined {
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    overflow: hidden;
+    vertical-align: middle;
+    box-sizing: content-box;
+  }
+
+  /* Inline highlight inside article prose — click to remove. */
+  mark.siltow-mark {
+    @apply bg-sage-tint text-on-sage-tint cursor-pointer;
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+
+  mark.siltow-mark:hover {
+    @apply outline-1 outline-primary;
+    outline-style: solid;
+  }
+}
