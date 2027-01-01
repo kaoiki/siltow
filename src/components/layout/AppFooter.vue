@@ -2,6 +2,10 @@
 import { computed } from 'vue'
 import SiltowMark from '../common/SiltowMark.vue'
 import { legalLinks, type FooterLink } from '../../config/navigation'
+import pkg from '../../../package.json'
+
+/** Shown at the right end of the footer, e.g. `v0.0.1` (read from package.json). */
+const version = `v${pkg.version}`
 
 const props = withDefaults(
   defineProps<{
@@ -52,17 +56,24 @@ const resolvedMeta = computed(() => props.meta ?? 'read-only · local first')
       class="mx-auto px-md md:px-xl py-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-sm"
       :class="resolvedContainer"
     >
-      <span class="font-body text-body-sm text-muted">{{ resolvedTagline }}</span>
-      <nav aria-label="Legal" class="flex items-center gap-lg">
-        <a
-          v-for="link in links"
-          :key="link.key"
-          :href="link.href"
-          class="font-body text-body-sm text-muted hover:text-on-ground transition-colors duration-state-change"
-        >
-          {{ link.label }}
-        </a>
-      </nav>
+      <div class="flex items-center gap-sm">
+        <SiltowMark class="text-muted" :size="16" />
+        <span class="font-body text-body-sm text-muted">{{ resolvedTagline }}</span>
+      </div>
+
+      <div class="flex items-center gap-lg">
+        <nav aria-label="Legal" class="flex items-center gap-lg">
+          <a
+            v-for="link in links"
+            :key="link.key"
+            :href="link.href"
+            class="font-body text-body-sm text-muted hover:text-on-ground transition-colors duration-state-change"
+          >
+            {{ link.label }}
+          </a>
+        </nav>
+        <span class="font-mono text-mono-sm text-muted tabular-nums">{{ version }}</span>
+      </div>
     </div>
 
     <!-- Closed two-row footer -->
@@ -83,16 +94,19 @@ const resolvedMeta = computed(() => props.meta ?? 'read-only · local first')
           <SiltowMark class="text-muted" :size="16" />
           <span class="font-body text-body-sm text-muted">{{ resolvedTagline }}</span>
         </div>
-        <nav aria-label="Legal" class="flex items-center gap-lg">
-          <a
-            v-for="link in links"
-            :key="link.key"
-            :href="link.href"
-            class="font-body text-body-sm text-muted hover:text-on-ground transition-colors duration-state-change"
-          >
-            {{ link.label }}
-          </a>
-        </nav>
+        <div class="flex items-center gap-lg">
+          <nav aria-label="Legal" class="flex items-center gap-lg">
+            <a
+              v-for="link in links"
+              :key="link.key"
+              :href="link.href"
+              class="font-body text-body-sm text-muted hover:text-on-ground transition-colors duration-state-change"
+            >
+              {{ link.label }}
+            </a>
+          </nav>
+          <span class="font-mono text-mono-sm text-muted tabular-nums">{{ version }}</span>
+        </div>
       </div>
     </div>
   </footer>

@@ -62,6 +62,16 @@ function setReflection(text: string) {
   if (item) item.reflection = text
 }
 
+/** Settle the active item from its summary line. Idempotent: returns false if already settled. */
+function settle() {
+  const item = activeArticle.value
+  if (!item) return false
+  if (item.state === 'settled' && item.tags.includes('settle')) return false
+  if (!item.tags.includes('settle')) item.tags.push('settle')
+  item.state = 'settled'
+  return true
+}
+
 function toggleTag(tag: TagKey) {
   const item = activeArticle.value
   if (!item) return
@@ -92,6 +102,7 @@ export function useRivulet() {
     addHighlight,
     removeHighlight,
     setReflection,
+    settle,
     toggleTag,
     hasDraft,
     isHandled,
