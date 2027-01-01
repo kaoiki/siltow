@@ -19,16 +19,6 @@ function isHandled(item: Article) {
   return hasDraft(item) || item.tags.length > 0 || item.state !== 'unread'
 }
 
-/** Badge priority: settled > draft kept > dismissed > bookmarked > later. */
-function badgeText(item: Article) {
-  if (item.state === 'settled') return 'settled'
-  if (item.state === 'dismissed_draft') return 'draft kept'
-  if (item.state === 'dismissed') return 'dismissed'
-  if (item.tags.includes('bookmark')) return 'bookmarked'
-  if (item.tags.includes('later')) return 'later'
-  return ''
-}
-
 const articles = computed(() => batches[view.batchIdx])
 const activeArticle = computed(() => articles.value[view.activeIndex])
 const handledCount = computed(() => articles.value.filter(isHandled).length)
@@ -106,6 +96,5 @@ export function useRivulet() {
     toggleTag,
     hasDraft,
     isHandled,
-    badgeText,
   }
 }

@@ -76,6 +76,7 @@ onBeforeUnmount(() => {
         <span class="font-title text-title-md text-on-ground">Siltow</span>
         <span v-if="suffix" class="font-mono text-mono-sm text-muted">{{ suffix }}</span>
         <span v-else class="font-title text-title-md text-on-ground">/ˈsɪl.toʊ/</span>
+        <span class="hidden sm:inline font-mono text-mono-sm text-muted">by Heartbeat</span>
       </a>
 
       <div class="flex items-center gap-md md:gap-lg">
